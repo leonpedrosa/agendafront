@@ -1,40 +1,61 @@
-# Quasar App (agendafront)
+# 📘 Agenda Frontend
 
-A Quasar Project
+Frontend desenvolvido em **Vue 3 + Quasar Framework**, responsável pela interface da aplicação **Agenda**.  
+A aplicação consome a API desenvolvida em **.NET 9** e exibe os contatos com funcionalidades de **CRUD** e **autenticação**.
 
-## Install the dependencies
+---
+
+## 🚀 Tecnologias utilizadas
+
+- [Vue.js 3](https://vuejs.org/)
+- [Quasar Framework](https://quasar.dev/)
+- [Axios](https://axios-http.com/)
+- [Pinia](https://pinia.vuejs.org/) — gerenciamento de estado
+- [Nginx](https://www.nginx.com/) — servidor para produção
+- [Docker](https://www.docker.com/)
+
+---
+
+## 🧩 Estrutura básica
+
+src/
+├── pages/ # Telas principais (Login, Contatos)
+├── components/ # Componentes reutilizáveis
+├── stores/ # Pinia stores (ex: auth.js)
+├── router/ # Rotas e guards
+├── boot/ # Configurações iniciais (ex: axios.js)
+└── assets/ # Imagens e ícones
+
+---
+
+## 🧰 Desenvolvimento local
+
+Para rodar localmente sem Docker:
+
 ```bash
+# instalar dependências
 yarn
-# or
-npm install
-```
 
-### Start the app in development mode (hot-code reloading, error reporting, etc.)
-```bash
+# rodar ambiente dev
 quasar dev
 ```
 
+or
 
-### Lint the files
-```bash
-yarn lint
-# or
-npm run lint
+```
+yarn dev
 ```
 
+## 🐳 Execução com Docker
 
-### Format the files
-```bash
-yarn format
-# or
-npm run format
+### 🔨 Build da imagem
+
+```
+docker build -t agenda-front .
 ```
 
+### ▶️ Rodar o container
 
-### Build the app for production
-```bash
-quasar build
 ```
-
-### Customize the configuration
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-js).
+docker run -d -p 9000:80 --name agenda-front agenda-front
+```
