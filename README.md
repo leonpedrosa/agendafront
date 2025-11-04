@@ -59,3 +59,19 @@ docker build -t agenda-front .
 ```
 docker run -d -p 9000:80 --name agenda-front agenda-front
 ```
+
+### Compose
+
+```
+version: "3.8"
+
+services:
+  front:
+    image: agenda-front
+    container_name: agenda-front
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: always
+```
